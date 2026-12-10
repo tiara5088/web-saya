@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIMSUM DUA PUTRI</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f6fa;
+  color:#222;
+}
+header {
+  background:#ea580c;
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+nav {
+  background:white;
+  padding:15px;
+  text-align:center;
+}
+nav a {
+  margin:10px;
+  color:#e11d48;
+  text-decoration:none;
+  font-weight:bold;
+}
+.container {
+  padding:20px;
+  max-width:1100px;
+  margin:auto;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.card {
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 2px 8px #ddd;
+}
+.card img {
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:8px;
+}
+button {
+  background:#ea580c;
+  color:white;
+  border:0;
+  padding:10px 15px;
+  border-radius:6px;
+  cursor:pointer;
+}
+button:hover {background:#e11d48}
+.cart {
+  background:white;
+  padding:20px;
+  margin-top:30px;
+  border-radius:12px;
+}
+footer {
+  background:#222;
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DIMSUM DUA PUTRI</h1>
+  <p>Dimsum toping mix enak, lezat dan hala</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#produk">Produk</a>
+  <a href="#keranjang">Keranjang 🛒</a>
+</nav>
+
+<div class="container">
+  <h2 id="produk">Produk Kami</h2>
+
+  <div class="products" id="products"></div>
+
+  <div class="cart" id="keranjang">
+    <h2>🛒 Keranjang Belanja</h2>
+    <div id="cartItems">Belum ada produk.</div>
+    <h3 id="total">Total: Rp0</h3>
+    <button onclick="checkout()">Checkout WhatsApp</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 DIMSUM DUA PITRI</p>
+</footer>
+
+<script>
+const products = [
+  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 4 PCS",price:21600,img:"IMG-20261210-WA0021.jpg"},
+  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 6 PCS",price:32400,img:"IMG-20261210-WA0021.jpg"},
+  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 8 PCS",price:43200,img:"IMG-20261210-WA0021.jpg"},
+  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 10 PCS",price:54000,img:"IMG-20261210-WA0021.jpg"},
+  {name:"Es Teh Jumbo",price:7000,img:"IMG-20261210-WA0026.jpg"},
+  {name:"Es Green Tea",price:7500,img:"IMG-20261210-WA0022.jpg"}
+];
+
+let cart = [];
+
+function rupiah(n) {
+  return "Rp"+n.toLocaleString("id-ID");
+}
+
+function showProducts() {
+  document.getElementById("products").innerHTML =
+    products.map((p,i)=>`
+      <div class="card">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>${rupiah(p.price)}</p>
+        <button onclick="addCart(${i})">Tambah Keranjang</button>
+      </div>
+    `).join("");
+}
+
+function addCart(i) {
+  cart.push(products[i]);
+  showCart();
+}
+
+function showCart() {
+  const items = document.getElementById("cartItems");
+  if(cart.length===0) {
+    items.innerHTML="Belum ada produk.";
+  } else {
+    items.innerHTML=cart.map((p,i)=>`
+      <p>${p.name} - ${rupiah(p.price)}
+      <button onclick="removeCart(${i})">Hapus</button></p>
+    `).join("");
+  }
+
+  let total=cart.reduce((sum,p)=>sum+p.price,0);
+  document.getElementById("total").innerText="Total: "+rupiah(total);
+}
+
+function removeCart(i) {
+  cart.splice(i,1);
+  showCart();
+}
+
+function checkout() {
+  if(cart.length===0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+  let pesan="Halo, saya ingin memesan:\n";
+  cart.forEach(p=>{
+    pesan+=`- ${p.name}: ${rupiah(p.price)}\n`;
+  });
+
+  let total=cart.reduce((sum,p)=>sum+p.price,0);
+  pesan+="Total: "+rupiah(total);
+
+  // Ganti dengan nomor WhatsApp toko
+  let nomor="6281219245494";
+  window.open(
+    "https://wa.me/"+nomor+"?text="+encodeURIComponent(pesan),
+    "_blank"
+  );
+}
+
+showProducts();
+</script>
+
+</body>
+</html>
