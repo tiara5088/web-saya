@@ -1,188 +1,421 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIMSUM DUA PUTRI</title>
+<title>Dimsum Dua Putri | Homemade Dimsum</title>
 <style>
-* {box-sizing:border-box}
+:root {
+  --cream: #fff8ed;
+  --orange: #d97736;
+  --dark: #38251d;
+  --brown: #76503c;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f5f6fa;
-  color:#222;
+  font-family: Arial, sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  line-height:1.7;
 }
 header {
-  background:#ea580c;
-  color:white;
-  padding:20px;
-  text-align:center;
+  background:#fffaf3;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 12px #00000012;
 }
-nav {
-  background:white;
-  padding:15px;
-  text-align:center;
-}
+.logo { font-size:23px; font-weight:bold; color:var(--orange); }
 nav a {
-  margin:10px;
-  color:#e11d48;
   text-decoration:none;
+  color:var(--dark);
+  margin-left:18px;
+  font-size:14px;
   font-weight:bold;
 }
-.container {
-  padding:20px;
-  max-width:1100px;
-  margin:auto;
-}
-.products {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:20px;
-}
-.card {
-  background:white;
-  padding:15px;
-  border-radius:12px;
-  text-align:center;
-  box-shadow:0 2px 8px #ddd;
-}
-.card img {
-  width:100%;
-  height:160px;
-  object-fit:cover;
-  border-radius:8px;
-}
-button {
-  background:#ea580c;
+.hero {
+  min-height:580px;
+  display:flex;
+  align-items:center;
+  padding:70px 8%;
+  background:linear-gradient(90deg,#2b1b16e8,#2b1b1660),
+  url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=1600')
+  center/cover;
   color:white;
-  border:0;
-  padding:10px 15px;
-  border-radius:6px;
+}
+.hero-content { max-width:650px; }
+.hero h1 { font-size:48px; line-height:1.2; margin:15px 0; }
+.hero p { font-size:17px; margin-bottom:25px; }
+.btn {
+  display:inline-block;
+  padding:13px 25px;
+  border-radius:30px;
+  background:var(--orange);
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  margin:5px;
+  border:none;
   cursor:pointer;
 }
-button:hover {background:#e11d48}
-.cart {
-  background:white;
-  padding:20px;
-  margin-top:30px;
-  border-radius:12px;
+.btn:hover { background:#b75b25; }
+.btn-outline { border:2px solid white; background:transparent; }
+section { padding:75px 8%; }
+.section-title {
+  text-align:center;
+  margin-bottom:40px;
 }
-footer {
-  background:#222;
+.section-title h2 { font-size:32px; color:var(--orange); }
+.section-title p { color:#806b5e; }
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+.about img {
+  width:100%;
+  border-radius:20px;
+  object-fit:cover;
+}
+.about h2 { font-size:30px; margin-bottom:15px; }
+.features {
+  background:#f5e6d5;
+}
+.feature-grid,.product-grid,.target-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.feature,.target {
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 5px 20px #00000008;
+}
+.feature h3 { color:var(--orange); margin-bottom:10px; }
+.product-card {
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 20px #00000012;
+  transition:.3s;
+}
+.product-card:hover { transform:translateY(-5px); }
+.product-card img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
+}
+.product-info { padding:20px; }
+.product-info h3 { font-size:20px; }
+.price { color:var(--orange); font-size:21px; font-weight:bold; margin:10px 0; }
+.product-info p { color:#806b5e; font-size:14px; }
+.product-info .btn { font-size:13px; padding:10px 18px; }
+.targets { background:#f5e6d5; }
+.target { text-align:left; }
+.target h3 { color:var(--orange); margin-bottom:10px; }
+.cta {
+  background:linear-gradient(120deg,#542d20,#a85a32);
   color:white;
   text-align:center;
-  padding:20px;
-  margin-top:30px;
+  border-radius:25px;
+  padding:55px 25px;
+}
+.cta h2 { font-size:32px; margin-bottom:15px; }
+.contact {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+.contact-info {
+  background:white;
+  padding:30px;
+  border-radius:18px;
+}
+.contact-info p { margin:12px 0; }
+footer {
+  text-align:center;
+  background:#38251d;
+  color:white;
+  padding:25px;
+}
+.wa-float {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#20bd65;
+  color:white;
+  text-decoration:none;
+  padding:14px 20px;
+  border-radius:40px;
+  font-weight:bold;
+  box-shadow:0 4px 15px #0003;
+  z-index:20;
+}
+@media(max-width:850px) {
+  .feature-grid,.product-grid,.target-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .about,.contact { grid-template-columns:1fr; }
+  nav { display:none; }
+}
+@media(max-width:500px) {
+  .hero h1 { font-size:35px; }
+  section { padding:55px 6%; }
+  .feature-grid,.product-grid,.target-grid {
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>DIMSUM DUA PUTRI</h1>
-  <p>Dimsum toping mix enak, lezat dan hala</p>
+  <div class="logo">🥟 DIMSUM DUA PUTRI</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#produk">Produk</a>
+    <a href="#keunggulan">Keunggulan</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#">Home</a>
-  <a href="#produk">Produk</a>
-  <a href="#keranjang">Keranjang 🛒</a>
-</nav>
-
-<div class="container">
-  <h2 id="produk">Produk Kami</h2>
-
-  <div class="products" id="products"></div>
-
-  <div class="cart" id="keranjang">
-    <h2>🛒 Keranjang Belanja</h2>
-    <div id="cartItems">Belum ada produk.</div>
-    <h3 id="total">Total: Rp0</h3>
-    <button onclick="checkout()">Checkout WhatsApp</button>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p>🥟 HOMEMADE DIMSUM • FRESH EVERYDAY</p>
+    <h1>Hangat, Lembut, dan Bikin Nagih di Setiap Gigitan!</h1>
+    <p>
+      Selamat datang di Dimsum Dua Putri!
+      Kami menyajikan dimsum homemade berkualitas
+      dengan isian daging ayam dan udang pilihan
+      yang melimpah, dibalut kulit dimsum yang lembut.
+      Dilengkapi saus spesial dan chili oil racikan sendiri.
+    </p>
+    <a href="#produk" class="btn">Lihat Menu</a>
+    <a href="#kontak" class="btn btn-outline">Pesan Sekarang</a>
   </div>
-</div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=900"
+         alt="Dimsum homemade">
+    <div>
+      <h2>Cerita Kami</h2>
+      <h3>Berawal dari Dapur Rumah, Hadir untuk Memanjakan Lidah Anda</h3>
+      <p>
+        Dimsum Dua Putri lahir dari kecintaan kami
+        terhadap camilan hangat yang mengenyangkan,
+        lezat, namun tetap ramah di kantong.
+      </p>
+      <br>
+      <p>
+        Berangkat dari dapur rumah, kami meracik resep
+        sendiri dengan komitmen menjaga kualitas.
+        Setiap butir dimsum dibuat segar setiap hari
+        menggunakan bahan halal, daging pilihan,
+        serta tanpa bahan pengawet.
+      </p>
+      <br>
+      <p>
+        Bagi kami, kepuasan pelanggan adalah yang utama.
+        Karena makanan yang dibuat dengan hati
+        akan selalu terasa nikmat.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="features" id="keunggulan">
+  <div class="section-title">
+    <h2>Kenapa Harus Dimsum Dua Putri?</h2>
+    <p>Kualitas terbaik untuk setiap gigitan.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>🥟 Daging Melimpah</h3>
+      <p>Isian ayam dan udang pilihan, padat dan juicy.</p>
+    </div>
+    <div class="feature">
+      <h3>🌿 Fresh Setiap Hari</h3>
+      <p>Dibuat segar untuk menjaga kualitas rasa.</p>
+    </div>
+    <div class="feature">
+      <h3>🌶️ Saus Spesial</h3>
+      <p>Saus cocolan dan chili oil racikan sendiri.</p>
+    </div>
+    <div class="feature">
+      <h3>❤️ Harga Bersahabat</h3>
+      <p>Rasa istimewa dengan harga ramah di kantong.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="section-title">
+    <h2>Menu Favorit Kami</h2>
+    <p>Pilih dimsum favoritmu dan nikmati kelezatannya!</p>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- PRODUK 1 -->
+    <div class="product-card">
+      <img src="Screenshot_20261212_003455_Google.jpg"
+           alt="Dimsum ayam">
+      <div class="product-info">
+        <h3>DIMSUM MIX 4 PCS (AYAM, KEJU, JAMUR)</h3>
+        <div class="price">Rp 23.400</div>
+        <p>Dimsum ayam lembut dengan isian daging melimpah dan saus spesial.</p>
+        <a class="btn" href="#" onclick="pesan('Dimsum Ayam');return false;">Pesan</a>
+      </div>
+    </div>
+
+    <!-- PRODUK 2 -->
+    <div class="product-card">
+      <img src="Screenshot_20261212_003455_Google.jpg"
+           alt="Dimsum udang">
+      <div class="product-info">
+        <h3>DIMSUM MIX 6 PCS (AYAM, KEJU, JAMUR)</h3>
+        <div class="price">Rp 35.100</div>
+        <p>Perpaduan ayam dan udang pilihan dengan rasa gurih yang nikmat.</p>
+        <a class="btn" href="#" onclick="pesan('Dimsum Udang');return false;">Pesan</a>
+      </div>
+    </div>
+
+    <!-- PRODUK 3 -->
+    <div class="product-card">
+      <img src="Screenshot_20261212_003455_Google.jpg"
+           alt="Dimsum mentai">
+      <div class="product-info">
+        <h3>Dimsum Mix 8 Pcs (Ayam, Keju, Jamur)</h3>
+        <div class="price">Rp 46.800</div>
+        <p>Dimsum lembut dengan saus mentai creamy yang menggugah selera.</p>
+        <a class="btn" href="#" onclick="pesan('Dimsum Mentai');return false;">Pesan</a>
+      </div>
+    </div>
+
+    <!-- PRODUK 4 -->
+    <div class="product-card">
+      <img src="Screenshot_20261212_003455_Google.jpg"
+           alt="Dimsum frozen">
+      <div class="product-info">
+        <h3>DIMSUM MIX 10 PCS (AYAM, KEJU, JAMUR)</h3>
+        <div class="price">Rp 58.500</div>
+        <p>Praktis untuk stok camilan di rumah, tinggal kukus dan nikmati.</p>
+        <a class="btn" href="#" onclick="pesan('Dimsum Frozen');return false;">Pesan</a>
+      </div>
+    </div>
+
+  </div>
+  <p style="text-align:center;margin-top:25px;color:#806b5e">
+    *Harga dan foto produk di atas adalah contoh.
+    Silakan sesuaikan dengan menu asli.
+  </p>
+</section>
+
+<!-- TARGET PASAR -->
+<section class="targets">
+  <div class="section-title">
+    <h2>Untuk Semua Pecinta Dimsum</h2>
+    <p>Nikmat kapan saja dan bersama siapa saja.</p>
+  </div>
+  <div class="target-grid">
+    <div class="target">
+      <h3>🎓 Pelajar & Mahasiswa</h3>
+      <p>Camilan enak, mengenyangkan, dan ramah di kantong.</p>
+    </div>
+    <div class="target">
+      <h3>💼 Pekerja Kantoran</h3>
+      <p>Teman makan siang, camilan sore, dan lembur.</p>
+    </div>
+    <div class="target">
+      <h3>👨‍👩‍👧 Keluarga</h3>
+      <p>Menu praktis untuk dinikmati bersama keluarga.</p>
+    </div>
+    <div class="target">
+      <h3>🌶️ Pecinta Kuliner</h3>
+      <p>Sensasi dimsum lembut dengan chili oil pedas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="cta">
+    <h2>Lapar atau Lagi Pengen Ngemil?</h2>
+    <p>Yuk, pesan Dimsum Dua Putri sekarang!</p>
+    <br>
+    <a href="#" onclick="pesan('Dimsum Dua Putri');return false;"
+       class="btn" style="background:#20bd65">
+       Pesan via WhatsApp
+    </a>
+  </div>
+
+  <div style="height:35px"></div>
+
+  <div class="contact">
+    <div class="contact-info">
+      <h2>📍 Hubungi Kami</h2>
+      <p><b>Nama:</b> Dimsum Dua Putri</p>
+      <p><b>Lokasi:</b> Dasana, Kabupaten Tangerang, Banten</p>
+      <p><b>WhatsApp:</b> 0812-1924-5494</p>
+      <p><b>Jam Operasional:</b> Setiap hari, 10.00–22.00 WIB</p>
+    </div>
+
+    <div class="contact-info">
+      <h2>🛵 Pesan Online</h2>
+      <p>Nikmati kemudahan memesan Dimsum Dua Putri.</p>
+      <br>
+      <!-- GANTI LINK GOFOOD DI SINI -->
+      <a href="https://gofood.link/a/U3WgcAh"
+         target="_blank" class="btn">
+         Pesan melalui GoFood
+      </a>
+      <p style="margin-top:15px">
+        Cari: <b>Dimsum Dua Putri, Dasana https://gofood.link/a/U3WgcAh</b>
+      </p>
+    </div>
+  </div>
+</section>
 
 <footer>
-  <p>© 2026 DIMSUM DUA PITRI</p>
+  <h3>🥟 DIMSUM DUA PUTRI</h3>
+  <p>Hangat, Lembut, dan Bikin Nagih di Setiap Gigitan!</p>
+  <p>© 2026 Dimsum Dua Putri. All Rights Reserved.</p>
 </footer>
 
+<!-- TOMBOL WHATSAPP MELAYANG -->
+<a class="wa-float"
+   href="https://wa.me/6281219245494"
+   target="_blank">
+   ☎ WhatsApp
+</a>
+
 <script>
-const products = [
-  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 4 PCS",price:21600,img:"IMG-20261210-WA0021.jpg"},
-  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 6 PCS",price:32400,img:"IMG-20261210-WA0021.jpg"},
-  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 8 PCS",price:43200,img:"IMG-20261210-WA0021.jpg"},
-  {name:"DIMSUM MIX AYAM, KEJU, JAMUR 10 PCS",price:54000,img:"IMG-20261210-WA0021.jpg"},
-  {name:"Es Teh Jumbo",price:7000,img:"IMG-20261210-WA0026.jpg"},
-  {name:"Es Green Tea",price:7500,img:"IMG-20261210-WA0022.jpg"}
-];
+const nomorWA = "6281219245494";
 
-let cart = [];
-
-function rupiah(n) {
-  return "Rp"+n.toLocaleString("id-ID");
-}
-
-function showProducts() {
-  document.getElementById("products").innerHTML =
-    products.map((p,i)=>`
-      <div class="card">
-        <img src="${p.img}" alt="${p.name}">
-        <h3>${p.name}</h3>
-        <p>${rupiah(p.price)}</p>
-        <button onclick="addCart(${i})">Tambah Keranjang</button>
-      </div>
-    `).join("");
-}
-
-function addCart(i) {
-  cart.push(products[i]);
-  showCart();
-}
-
-function showCart() {
-  const items = document.getElementById("cartItems");
-  if(cart.length===0) {
-    items.innerHTML="Belum ada produk.";
-  } else {
-    items.innerHTML=cart.map((p,i)=>`
-      <p>${p.name} - ${rupiah(p.price)}
-      <button onclick="removeCart(${i})">Hapus</button></p>
-    `).join("");
-  }
-
-  let total=cart.reduce((sum,p)=>sum+p.price,0);
-  document.getElementById("total").innerText="Total: "+rupiah(total);
-}
-
-function removeCart(i) {
-  cart.splice(i,1);
-  showCart();
-}
-
-function checkout() {
-  if(cart.length===0) {
-    alert("Keranjang masih kosong!");
-    return;
-  }
-
-  let pesan="Halo, saya ingin memesan:\n";
-  cart.forEach(p=>{
-    pesan+=`- ${p.name}: ${rupiah(p.price)}\n`;
-  });
-
-  let total=cart.reduce((sum,p)=>sum+p.price,0);
-  pesan+="Total: "+rupiah(total);
-
-  // Ganti dengan nomor WhatsApp toko
-  let nomor="6281219245494";
+function pesan(produk) {
+  const teks = "Halo Dimsum Dua Putri, saya ingin pesan " + produk +
+  ". Mohon informasi lebih lanjut mengenai harga dan ketersediaannya.";
   window.open(
-    "https://wa.me/"+nomor+"?text="+encodeURIComponent(pesan),
+    "https://wa.me/" + nomorWA + "?text=" +
+    encodeURIComponent(teks),
     "_blank"
   );
 }
-
-showProducts();
 </script>
 
 </body>
